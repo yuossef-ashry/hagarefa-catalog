@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>حاج عرفة — دليل المنتجات</title>
+<meta name="description" content="دليل أصناف محل حاج عرفة. يفتح ويعمل بدون إنترنت." />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f7f0e7" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="حاج عرفة" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="stylesheet" href="./fonts.css" />
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-txt">
+        <h1 class="brand-name">حاج عرفة</h1>
+        <p class="brand-sub">دليل المنتجات</p>
+      </div>
+      <p class="brand-total"><bdi id="total">0</bdi> صنف</p>
+    </div>
+    <div class="search">
+      <label class="sr" for="q">ابحث في الأصناف</label>
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" focusable="false"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <input id="q" class="input" type="text" inputmode="search" enterkeyhint="search"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="ابحث بالاسم أو المكوّن أو الفائدة" />
+      <button type="button" id="clear" class="clear" aria-label="امسح البحث" hidden>
+        <svg viewBox="0 0 20 20" focusable="false"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="chips-wrap">
+  <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+</div>
+
+<main class="view" id="view"></main>
+
+<footer class="foot">
+  <button type="button" id="install" class="install" hidden>أضف التطبيق إلى الشاشة الرئيسية</button>
+  <p class="foot-note">من ملف أصناف المحل، بالكلمات كما كتبها المحل. لا توجد أسعار أو مقاسات في الملف.</p>
+</footer>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
