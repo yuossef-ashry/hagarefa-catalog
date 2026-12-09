@@ -1,7 +1,7 @@
 /* Service worker: the whole catalogue is static, so cache it all once and
    serve from the cache. New files land in the background on the next visit. */
 
-var CACHE = 'hagarefa-v1';
+var CACHE = 'hagarefa-v2';
 
 var ASSETS = [
     './',
