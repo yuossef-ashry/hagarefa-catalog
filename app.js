@@ -288,13 +288,6 @@
         box.appendChild(el('p', 'detail-cat', categories[product.c]));
         box.appendChild(el('h2', 'detail-name', product.n));
 
-        if (product.x) {
-            var internal = el('div', 'internal');
-            internal.appendChild(el('p', 'internal-label', 'ملاحظة داخلية لا تُعرض للعملاء'));
-            internal.appendChild(el('p', 'internal-text', product.x));
-            box.appendChild(internal);
-        }
-
         var any = false;
         FIELDS.forEach(function (field) {
             var value = product[field.key];
