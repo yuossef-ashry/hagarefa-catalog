@@ -1,0 +1,23 @@
+name: remove-note
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip the internal note field from data.js
+        run: |
+          python3 -c 'import pathlib; p=pathlib.Path("data.js"); s=p.read_text(encoding="utf-8"); k=",\"x\":\""; assert s.count(k)==1, s.count(k); i=s.find(k); j=s.find("\"", i+len(k)); s2=s[:i]+s[j+1:]; p.write_text(s2, encoding="utf-8"); print(len(s), "->", len(s2))'
+      - name: Commit the change and remove this workflow
+        run: |
+          git rm -q .github/workflows/remove-note.yml
+          git config user.name "Instinct Agent"
+          git config user.email "agent@instinct.com"
+          git add -A
+          git commit -m "Remove the internal staff note from the coffee blend entry"
+          git push
